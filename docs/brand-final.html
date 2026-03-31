@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Eye See — Final Brand Direction</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #0A0A0A; color: #E5E5E5; -webkit-font-smoothing: antialiased; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+  /* Header */
+  .page-header { padding: 48px 0 32px; border-bottom: 1px solid #1A1A1A; margin-bottom: 48px; }
+  .page-header .label { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; color: #10B981; letter-spacing: 0.05em; margin-bottom: 12px; }
+  .page-header h1 { font-size: 36px; font-weight: 800; letter-spacing: -0.03em; color: #FAFAFA; }
+
+  .section { margin-bottom: 64px; }
+  .section-title { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #10B981; margin-bottom: 24px; opacity: 0.8; }
+  .section-title::before { content: '> '; opacity: 0.4; }
+
+  /* Color System */
+  .color-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-bottom: 24px; }
+  .color-card { background: #111; border-radius: 12px; overflow: hidden; border: 1px solid #1A1A1A; }
+  .color-swatch { height: 80px; }
+  .color-info { padding: 12px 16px; }
+  .color-name { font-size: 13px; font-weight: 600; color: #FAFAFA; margin-bottom: 2px; }
+  .color-hex { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #666; }
+  .color-use { font-size: 11px; color: #444; margin-top: 4px; }
+
+  /* Mock: Full Page Hero */
+  .mock-page { background: #0D0D0D; border-radius: 16px; border: 1px solid #1A1A1A; overflow: hidden; margin-bottom: 32px; }
+  .mock-nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 32px; border-bottom: 1px solid #1A1A1A; }
+  .mock-nav .logo { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; color: #FAFAFA; }
+  .mock-nav .logo span { color: #10B981; }
+  .mock-nav-links { display: flex; gap: 24px; }
+  .mock-nav-links a { font-size: 13px; color: #666; text-decoration: none; transition: color 0.2s; }
+  .mock-nav-links a:hover { color: #E5E5E5; }
+  .mock-nav-links a.active { color: #10B981; }
+
+  .mock-hero-section { padding: 80px 32px; text-align: center; position: relative; }
+  .mock-hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(16,185,129,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #10B981; margin-bottom: 16px; opacity: 0.8; }
+  .hero-title { font-size: 48px; font-weight: 800; letter-spacing: -0.035em; color: #FAFAFA; line-height: 1.1; margin-bottom: 16px; }
+  .hero-sub { font-size: 17px; color: #888; line-height: 1.6; max-width: 560px; margin: 0 auto 32px; }
+  .hero-form { display: flex; gap: 8px; max-width: 420px; margin: 0 auto; }
+  .hero-input { flex: 1; padding: 14px 18px; border-radius: 10px; border: 1px solid #222; background: #111; color: #FAFAFA; font-size: 14px; font-family: 'Inter', sans-serif; transition: border-color 0.2s; }
+  .hero-input::placeholder { color: #444; }
+  .hero-input:focus { outline: none; border-color: #10B981; box-shadow: 0 0 0 3px rgba(16,185,129,0.1); }
+  .hero-btn { padding: 14px 24px; border-radius: 10px; border: none; background: #10B981; color: #0A0A0A; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+  .hero-btn:hover { background: #34D399; }
+  .hero-trust { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #333; margin-top: 16px; }
+
+  /* Mock: Post Cards */
+  .post-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 0 32px 48px; }
+  .post-card { background: #111; border-radius: 12px; border: 1px solid #1A1A1A; overflow: hidden; transition: all 0.2s; }
+  .post-card:hover { border-color: #222; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+  .post-img { height: 140px; position: relative; }
+  .post-img .grid-overlay {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(16,185,129,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(16,185,129,0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .post-body { padding: 20px; }
+  .post-badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; margin-bottom: 10px; letter-spacing: 0.02em; }
+  .post-title { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; color: #FAFAFA; margin-bottom: 8px; line-height: 1.3; }
+  .post-excerpt { font-size: 13px; color: #666; line-height: 1.5; }
+  .post-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #333; margin-top: 12px; }
+
+  /* Mock: Article Page */
+  .mock-article { max-width: 720px; margin: 0 auto; padding: 48px 32px; }
+  .article-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #444; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+  .article-meta .dot { width: 4px; height: 4px; border-radius: 50%; background: #333; }
+  .article-title { font-size: 36px; font-weight: 800; letter-spacing: -0.03em; color: #FAFAFA; line-height: 1.15; margin-bottom: 24px; }
+  .article-body p { font-size: 16px; color: #B0B0B0; line-height: 1.7; margin-bottom: 20px; }
+  .article-body h2 { font-size: 22px; font-weight: 700; color: #FAFAFA; letter-spacing: -0.02em; margin: 36px 0 16px; }
+  .article-body strong { color: #E5E5E5; }
+
+  /* Callout */
+  .callout { margin: 28px 0; padding: 16px 20px; border-radius: 8px; border-left: 3px solid #10B981; background: rgba(16,185,129,0.05); }
+  .callout-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; color: #10B981; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .callout p { font-size: 14px; color: #999; line-height: 1.6; margin: 0; }
+
+  /* Code block */
+  .code-block { margin: 24px 0; background: #111; border: 1px solid #1A1A1A; border-radius: 10px; overflow: hidden; }
+  .code-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid #1A1A1A; }
+  .code-lang { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #444; }
+  .code-dots { display: flex; gap: 6px; }
+  .code-dots span { width: 8px; height: 8px; border-radius: 50%; background: #222; }
+  .code-body { padding: 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; color: #888; }
+  .code-body .kw { color: #10B981; }
+  .code-body .str { color: #34D399; }
+  .code-body .cm { color: #333; }
+
+  /* Newsletter inline CTA */
+  .newsletter-cta { margin: 32px 0; padding: 28px; border-radius: 12px; background: #111; border: 1px solid #1A1A1A; text-align: center; }
+  .newsletter-cta h3 { font-size: 18px; font-weight: 700; color: #FAFAFA; margin-bottom: 6px; }
+  .newsletter-cta p { font-size: 13px; color: #666; margin-bottom: 16px; }
+  .newsletter-cta .form-row { display: flex; gap: 8px; max-width: 360px; margin: 0 auto; }
+  .newsletter-cta input { flex: 1; padding: 10px 14px; border-radius: 8px; border: 1px solid #222; background: #0A0A0A; color: #FAFAFA; font-size: 13px; font-family: 'Inter', sans-serif; }
+  .newsletter-cta button { padding: 10px 18px; border-radius: 8px; border: none; background: #10B981; color: #0A0A0A; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+  /* Category badges with unique colors */
+  .badge-green { background: rgba(16,185,129,0.1); color: #10B981; }
+  .badge-blue { background: rgba(59,130,246,0.1); color: #3B82F6; }
+  .badge-purple { background: rgba(139,92,246,0.1); color: #8B5CF6; }
+  .badge-amber { background: rgba(245,158,11,0.1); color: #F59E0B; }
+  .badge-pink { background: rgba(236,72,153,0.1); color: #EC4899; }
+  .badge-indigo { background: rgba(99,102,241,0.1); color: #6366F1; }
+
+  /* Typography specimen */
+  .type-specimen { background: #111; border-radius: 16px; padding: 48px; border: 1px solid #1A1A1A; }
+  .type-row { margin-bottom: 32px; display: flex; align-items: baseline; gap: 24px; }
+  .type-row:last-child { margin-bottom: 0; }
+  .type-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #333; min-width: 140px; flex-shrink: 0; }
+  .type-display { font-size: 48px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; color: #FAFAFA; }
+  .type-h1 { font-size: 36px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; color: #FAFAFA; }
+  .type-h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: #FAFAFA; }
+  .type-body { font-size: 16px; line-height: 1.7; color: #B0B0B0; max-width: 560px; }
+  .type-mono { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #10B981; }
+  .type-label-text { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: #444; }
+
+  /* Footer mock */
+  .mock-footer { padding: 32px; border-top: 1px solid #1A1A1A; display: flex; justify-content: space-between; align-items: center; }
+  .mock-footer .copy { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #333; }
+  .mock-footer .links { display: flex; gap: 16px; }
+  .mock-footer .links a { font-size: 12px; color: #444; text-decoration: none; }
+
+  /* Summary box */
+  .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .summary-card { background: #111; border-radius: 12px; padding: 24px; border: 1px solid #1A1A1A; }
+  .summary-card h3 { font-size: 14px; font-weight: 600; color: #FAFAFA; margin-bottom: 12px; }
+  .summary-card p, .summary-card li { font-size: 13px; color: #666; line-height: 1.7; }
+  .summary-card ul { list-style: none; padding: 0; }
+  .summary-card ul li::before { content: '> '; font-family: 'JetBrains Mono', monospace; color: #222; }
+
+  .cursor-blink::after {
+    content: '_';
+    color: #10B981;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+  @media (max-width: 768px) {
+    .color-grid { grid-template-columns: repeat(3, 1fr); }
+    .post-grid { grid-template-columns: 1fr; }
+    .summary-grid { grid-template-columns: 1fr; }
+    .type-row { flex-direction: column; gap: 8px; }
+    .hero-title { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="page-header">
+    <div class="label">// brand.final</div>
+    <h1>Super Eye See<span class="cursor-blink"></span></h1>
+  </div>
+
+  <!-- Color System -->
+  <div class="section">
+    <div class="section-title">color system</div>
+    <div class="color-grid">
+      <div class="color-card">
+        <div class="color-swatch" style="background: #10B981;"></div>
+        <div class="color-info">
+          <div class="color-name">Signal Green</div>
+          <div class="color-hex">#10B981</div>
+          <div class="color-use">Primary accent, CTAs</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background: #34D399;"></div>
+        <div class="color-info">
+          <div class="color-name">Green Light</div>
+          <div class="color-hex">#34D399</div>
+          <div class="color-use">Hover states, highlights</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background: #059669;"></div>
+        <div class="color-info">
+          <div class="color-name">Green Deep</div>
+          <div class="color-hex">#059669</div>
+          <div class="color-use">Active states, borders</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background: #0A0A0A;"></div>
+        <div class="color-info">
+          <div class="color-name">Terminal Black</div>
+          <div class="color-hex">#0A0A0A</div>
+          <div class="color-use">Page background</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background: #111111;"></div>
+        <div class="color-info">
+          <div class="color-name">Card Surface</div>
+          <div class="color-hex">#111111</div>
+          <div class="color-use">Cards, inputs, blocks</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background: #FAFAFA;"></div>
+        <div class="color-info">
+          <div class="color-name">Terminal White</div>
+          <div class="color-hex">#FAFAFA</div>
+          <div class="color-use">Headings, primary text</div>
+        </div>
+      </div>
+    </div>
+    <div style="display: flex; gap: 16px;">
+      <div class="color-card" style="flex:1;">
+        <div class="color-swatch" style="background: #B0B0B0; height:48px;"></div>
+        <div class="color-info"><div class="color-name">Body Text</div><div class="color-hex">#B0B0B0</div></div>
+      </div>
+      <div class="color-card" style="flex:1;">
+        <div class="color-swatch" style="background: #666666; height:48px;"></div>
+        <div class="color-info"><div class="color-name">Secondary</div><div class="color-hex">#666666</div></div>
+      </div>
+      <div class="color-card" style="flex:1;">
+        <div class="color-swatch" style="background: #333333; height:48px;"></div>
+        <div class="color-info"><div class="color-name">Muted</div><div class="color-hex">#333333</div></div>
+      </div>
+      <div class="color-card" style="flex:1;">
+        <div class="color-swatch" style="background: #1A1A1A; height:48px;"></div>
+        <div class="color-info"><div class="color-name">Border</div><div class="color-hex">#1A1A1A</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Typography -->
+  <div class="section">
+    <div class="section-title">typography</div>
+    <div class="type-specimen">
+      <div class="type-row">
+        <span class="type-label">display / 48 / 800</span>
+        <span class="type-display">Super Eye See</span>
+      </div>
+      <div class="type-row">
+        <span class="type-label">heading / 36 / 700</span>
+        <span class="type-h1">Build the Team You Can't Hire</span>
+      </div>
+      <div class="type-row">
+        <span class="type-label">subhead / 24 / 700</span>
+        <span class="type-h2">Highest Point of Impact Analysis</span>
+      </div>
+      <div class="type-row">
+        <span class="type-label">body / 16 / 400</span>
+        <span class="type-body">Every post should have a "here's how it actually works" section. Architecture diagrams, workflow screenshots, actual prompts, real outputs. The reader should be able to steal and implement within a week.</span>
+      </div>
+      <div class="type-row">
+        <span class="type-label">mono / 14 / 500</span>
+        <span class="type-mono">const stack = { assistants: 2, automations: 'full', strategy: 'human' }</span>
+      </div>
+      <div class="type-row">
+        <span class="type-label">label / 12 / 500</span>
+        <span class="type-label-text">AI Marketing Stack &middot; 6 min read &middot; Mar 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Page Mock: Home -->
+  <div class="section">
+    <div class="section-title">homepage</div>
+    <div class="mock-page">
+      <div class="mock-nav">
+        <div class="logo"><span>></span> super<span>eye</span>see</div>
+        <div class="mock-nav-links">
+          <a href="#" class="active">Blog</a>
+          <a href="#">About</a>
+          <a href="#">Newsletter</a>
+        </div>
+      </div>
+      <div class="mock-hero-section">
+        <div class="hero-eyebrow">// the solo marketer's operating system</div>
+        <div class="hero-title">Strategy for single-person<br>marketing teams</div>
+        <div class="hero-sub">How one operator uses AI, automation, and sharp thinking to do the work of five. Systems you can steal, every week.</div>
+        <div class="hero-form">
+          <input class="hero-input" placeholder="you@company.com" disabled>
+          <button class="hero-btn">Subscribe</button>
+        </div>
+        <div class="hero-trust">Join 0 operators — shipped every Tuesday</div>
+      </div>
+      <div class="post-grid">
+        <div class="post-card">
+          <div class="post-img" style="background: linear-gradient(135deg, #0D1117 0%, #111 100%);"><div class="grid-overlay"></div></div>
+          <div class="post-body">
+            <span class="post-badge badge-green">Automation Systems</span>
+            <div class="post-title">I Replaced My Monday Reporting Ritual With This</div>
+            <div class="post-excerpt">The fully automated report that saved me 4 hours a week and actually tells me what matters.</div>
+            <div class="post-meta">Mar 28 &middot; 8 min</div>
+          </div>
+        </div>
+        <div class="post-card">
+          <div class="post-img" style="background: linear-gradient(135deg, #0D1117 0%, #111 100%);"><div class="grid-overlay"></div></div>
+          <div class="post-body">
+            <span class="post-badge badge-purple">Strategic Frameworks</span>
+            <div class="post-title">Highest Point of Impact: Where One Person Should Spend Their Time</div>
+            <div class="post-excerpt">Stop trying to do everything. Here's the framework for deciding what gets your attention.</div>
+            <div class="post-meta">Mar 24 &middot; 12 min</div>
+          </div>
+        </div>
+        <div class="post-card">
+          <div class="post-img" style="background: linear-gradient(135deg, #0D1117 0%, #111 100%);"><div class="grid-overlay"></div></div>
+          <div class="post-body">
+            <span class="post-badge badge-amber">Brand Intelligence</span>
+            <div class="post-title">The Brand Bot That Keeps Me Honest</div>
+            <div class="post-excerpt">I built an AI that reviews every piece of content against our brand voice before it ships.</div>
+            <div class="post-meta">Mar 20 &middot; 6 min</div>
+          </div>
+        </div>
+      </div>
+      <div class="mock-footer">
+        <div class="copy">&copy; 2026 Super Eye See</div>
+        <div class="links">
+          <a href="#">Twitter</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">Beehiiv</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Page Mock: Article -->
+  <div class="section">
+    <div class="section-title">article page</div>
+    <div class="mock-page">
+      <div class="mock-nav">
+        <div class="logo"><span>></span> super<span>eye</span>see</div>
+        <div class="mock-nav-links">
+          <a href="#">Blog</a>
+          <a href="#">About</a>
+          <a href="#">Newsletter</a>
+        </div>
+      </div>
+      <div class="mock-article">
+        <div class="article-meta">
+          <span class="post-badge badge-green" style="margin:0;">Automation Systems</span>
+          <span class="dot"></span>
+          <span>Mar 28, 2026</span>
+          <span class="dot"></span>
+          <span>8 min read</span>
+        </div>
+        <h1 class="article-title">I Replaced My Monday Reporting Ritual With This</h1>
+        <div class="article-body">
+          <p>Every Monday morning I used to spend two hours pulling numbers from GA4, Klaviyo, and Search Console. Copying into a spreadsheet. Formatting. Writing a summary no one read. <strong>That system is dead now.</strong></p>
+
+          <p>Here's what replaced it: a fully automated pipeline that pulls from every channel, synthesises the data, and delivers a narrative report to my inbox before I've made coffee.</p>
+
+          <h2>The architecture</h2>
+          <p>The system has three layers. The data layer pulls from APIs on a cron. The analysis layer uses a structured prompt to identify what actually changed and why it matters. The delivery layer formats it and sends it to Slack.</p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <div class="code-lang">pipeline.config.ts</div>
+            </div>
+            <div class="code-body">
+              <span class="cm">// The Monday morning pipeline</span><br>
+              <span class="kw">const</span> report = <span class="kw">await</span> buildReport({<br>
+              &nbsp;&nbsp;sources: [<span class="str">'ga4'</span>, <span class="str">'klaviyo'</span>, <span class="str">'gsc'</span>],<br>
+              &nbsp;&nbsp;analysis: <span class="str">'narrative'</span>,<br>
+              &nbsp;&nbsp;delivery: <span class="str">'slack'</span>,<br>
+              &nbsp;&nbsp;schedule: <span class="str">'0 7 * * 1'</span> <span class="cm">// 7am Monday</span><br>
+              })
+            </div>
+          </div>
+
+          <div class="callout">
+            <div class="callout-label">> steal this</div>
+            <p>The full config and prompt template is in the GitHub repo linked at the bottom. Swap in your API keys and channel IDs — you'll be running in 15 minutes.</p>
+          </div>
+
+          <p>The key insight wasn't the automation itself — it was realising that <strong>the narrative summary is more valuable than the raw numbers</strong>. When the AI writes "Email revenue dropped 18% because the Tuesday campaign had 40% lower open rates than your 90-day average", that's actually useful. A spreadsheet with the same data isn't.</p>
+
+          <div class="newsletter-cta">
+            <h3>The Operator's Briefing</h3>
+            <p>One insight, one system, one link. Every Tuesday.</p>
+            <div class="form-row">
+              <input placeholder="you@company.com" disabled>
+              <button>Subscribe</button>
+            </div>
+          </div>
+
+          <h2>Where this breaks down</h2>
+          <p>I won't pretend this solves everything. The AI occasionally misattributes causation — it'll say a traffic drop was caused by a content change when it was actually a crawl issue. You still need to sanity-check the narrative against your own context. This is where the human element matters.</p>
+        </div>
+      </div>
+      <div class="mock-footer">
+        <div class="copy">&copy; 2026 Super Eye See</div>
+        <div class="links">
+          <a href="#">Twitter</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">Beehiiv</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Component Details -->
+  <div class="section">
+    <div class="section-title">component details</div>
+    <div class="summary-grid">
+      <div class="summary-card">
+        <h3>Terminal Touches (the subtle bits)</h3>
+        <ul>
+          <li>Logo uses <code style="font-family:'JetBrains Mono',monospace; color:#10B981; font-size:12px;">> super<span style="color:#10B981;">eye</span>see</code> — monospace with green "eye"</li>
+          <li>Section labels use <code style="font-family:'JetBrains Mono',monospace; color:#333; font-size:12px;">> prefix</code> like a prompt</li>
+          <li>Subtle grid overlay on post card images (faint green lines)</li>
+          <li>Blinking cursor on hero text (homepage only)</li>
+          <li>Code blocks have terminal-style header with dots</li>
+          <li>"Steal this" callouts use <code style="font-family:'JetBrains Mono',monospace; color:#10B981; font-size:12px;">> steal this</code> label</li>
+          <li>Monospace for all meta text (dates, read times, labels)</li>
+          <li>Faint green radial glow behind hero (barely visible)</li>
+        </ul>
+      </div>
+      <div class="summary-card">
+        <h3>What's NOT overdone</h3>
+        <ul>
+          <li>No green-on-black body text — body is warm gray #B0B0B0</li>
+          <li>No matrix rain or falling characters</li>
+          <li>No CRT scanline effects or screen flicker</li>
+          <li>No ASCII art headers</li>
+          <li>No green tint on images</li>
+          <li>Headings use Inter (sans-serif), not monospace</li>
+          <li>Cards have modern rounded corners, not sharp terminal edges</li>
+          <li>Animations are smooth and minimal, not glitchy</li>
+        </ul>
+      </div>
+      <div class="summary-card">
+        <h3>Borrowed from Superpower.com</h3>
+        <ul>
+          <li>Single bold accent color used sparingly</li>
+          <li>12px border radius on buttons and cards</li>
+          <li>Tight letter-spacing on headings (-0.035em)</li>
+          <li>Clean CTA form (input + button inline)</li>
+          <li>Subtle hover lifts with box-shadow</li>
+          <li>Smooth 200ms transitions everywhere</li>
+          <li>Antialiased font rendering</li>
+          <li>Trust line under CTA (subscriber count)</li>
+        </ul>
+      </div>
+      <div class="summary-card">
+        <h3>Category Color System</h3>
+        <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
+          <div style="display:flex; align-items:center; gap:8px;"><span class="post-badge badge-blue" style="font-size:11px;">AI Marketing Stack</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#333;">#3B82F6</span></div>
+          <div style="display:flex; align-items:center; gap:8px;"><span class="post-badge badge-green" style="font-size:11px;">Automation Systems</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#333;">#10B981</span></div>
+          <div style="display:flex; align-items:center; gap:8px;"><span class="post-badge badge-purple" style="font-size:11px;">Strategic Frameworks</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#333;">#8B5CF6</span></div>
+          <div style="display:flex; align-items:center; gap:8px;"><span class="post-badge badge-amber" style="font-size:11px;">Brand Intelligence</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#333;">#F59E0B</span></div>
+          <div style="display:flex; align-items:center; gap:8px;"><span class="post-badge badge-pink" style="font-size:11px;">Customer Intelligence</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#333;">#EC4899</span></div>
+          <div style="display:flex; align-items:center; gap:8px;"><span class="post-badge badge-indigo" style="font-size:11px;">Competitive Intel</span><span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#333;">#6366F1</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; padding:48px 0; font-family:'JetBrains Mono',monospace; font-size:12px; color:#222;">
+    // end brand.final
+  </div>
+</div>
+
+</body>
+</html>
