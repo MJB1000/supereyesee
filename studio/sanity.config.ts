@@ -21,20 +21,20 @@ const deskStructure = (S: any) =>
       S.documentTypeListItem('post').title('Blog Posts'),
       S.documentTypeListItem('author').title('Authors'),
       S.documentTypeListItem('category').title('Categories'),
+      S.divider(),
+      // Labs
+      S.documentTypeListItem('labProject').title('Labs'),
     ])
 
 export default defineConfig({
   name: 'supereyesee',
   title: 'Super Eye See',
-
   projectId: 'qs95bq7w',
   dataset: 'production',
-
   plugins: [
     structureTool({ structure: deskStructure }),
     visionTool(),
   ],
-
   schema: {
     types: schemaTypes,
   },
