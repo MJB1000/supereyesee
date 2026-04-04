@@ -25,6 +25,13 @@ export default defineType({
       description: 'Link to the live prototype or demo',
     }),
     defineField({
+      name: 'previewEnabled',
+      title: 'Enable Live Preview',
+      type: 'boolean',
+      description: 'Show an embedded live preview in a lightbox when clicked. Only works if the URL allows iframe embedding.',
+      initialValue: false,
+    }),
+    defineField({
       name: 'description',
       title: 'Description',
       type: 'text',
